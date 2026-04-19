@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="WpfRemoteImageViewer.BigImageViewerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WpfRemoteImageViewer"
+             mc:Ignorable="d" Loaded="UserControl_Loaded"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Border x:Name="Viewport" ClipToBounds="True" Background="Black">
+
+        <Canvas x:Name="CanvasRoot">
+
+            <Image x:Name="BufferImage"
+                   RenderTransformOrigin="0,0">
+
+                <Image.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform x:Name="ImageScaleTransform"/>
+                        <TranslateTransform x:Name="ImageTransform"/>
+                    </TransformGroup>
+                </Image.RenderTransform>
+
+            </Image>
+
+            <Line x:Name="LineProfileOverlay"
+                  Visibility="Collapsed"
+                  Stroke="#FFF97316"
+                  StrokeThickness="2"
+                  IsHitTestVisible="False"/>
+
+            <Rectangle x:Name="RoiOverlay"
+                       Visibility="Collapsed"
+                       Stroke="#FFF97316"
+                       Fill="#33F97316"
+                       StrokeThickness="2"
+                       IsHitTestVisible="False"/>
+
+        </Canvas>
+
+    </Border>
+</UserControl>

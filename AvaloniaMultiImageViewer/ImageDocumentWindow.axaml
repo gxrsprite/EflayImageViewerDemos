@@ -1,0 +1,147 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaMemoryImageViewer.ImageDocumentWindow"
+        Width="1280"
+        Height="860"
+        Title="Image Document">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Menu Grid.Row="0">
+      <MenuItem Header="_File">
+        <MenuItem Header="_Open Image In New Window..." Click="OpenMenuItem_OnClick" />
+        <MenuItem Header="Open _Color Image In New Window..." Click="OpenColorMenuItem_OnClick" />
+      </MenuItem>
+      <MenuItem Header="_Analysis">
+        <MenuItem x:Name="LineProfileMenuItem" Header="Line Profile" Click="LineProfileMenuItem_OnClick" />
+        <MenuItem x:Name="RoiStatisticsMenuItem" Header="ROI Statistics" Click="RoiStatisticsMenuItem_OnClick" />
+        <MenuItem x:Name="HistogramMenuItem" Header="Histogram" Click="HistogramMenuItem_OnClick" />
+        <Separator />
+        <MenuItem x:Name="PixelInspectorMenuItem" Header="Pixel Inspector" Click="PixelInspectorMenuItem_OnClick" />
+      </MenuItem>
+      <MenuItem x:Name="ProcessMenuItem" Header="_Process">
+        <MenuItem x:Name="MathMenuItem" Header="_Math">
+          <MenuItem Header="_Add..." Click="MathAddMenuItem_OnClick" />
+          <MenuItem Header="_Subtract..." Click="MathSubtractMenuItem_OnClick" />
+          <MenuItem Header="_Multiply..." Click="MathMultiplyMenuItem_OnClick" />
+          <MenuItem Header="_Divide..." Click="MathDivideMenuItem_OnClick" />
+          <Separator />
+          <MenuItem Header="_Log" Click="MathLogMenuItem_OnClick" />
+          <MenuItem Header="_Exp" Click="MathExpMenuItem_OnClick" />
+          <MenuItem Header="_Gamma..." Click="MathGammaMenuItem_OnClick" />
+          <Separator />
+          <MenuItem Header="_Clear Math" Click="MathClearMenuItem_OnClick" />
+        </MenuItem>
+      </MenuItem>
+    </Menu>
+
+    <Border Grid.Row="1" Padding="12" Background="#F3F4F6">
+      <StackPanel Spacing="8">
+        <WrapPanel>
+          <Button Content="Open" Margin="0,0,8,0" Click="OpenMenuItem_OnClick" />
+          <Button Content="Open Color" Margin="0,0,8,0" Click="OpenColorMenuItem_OnClick" />
+          <Button Content="Reset" Margin="0,0,16,0" Click="ResetButton_OnClick" />
+          <Button Content="Fit" Margin="0,0,8,0" Click="FitButton_OnClick" />
+          <Button Content="100%" Margin="0,0,16,0" Click="ActualSizeButton_OnClick" />
+          <Button Content="Zoom In" Margin="0,0,8,0" Click="ZoomInButton_OnClick" />
+          <Button Content="Zoom Out" Margin="0,0,16,0" Click="ZoomOutButton_OnClick" />
+          <Button Content="Rotate Left" Margin="0,0,8,0" Click="RotateLeftButton_OnClick" />
+          <Button Content="Rotate Right" Margin="0,0,8,0" Click="RotateRightButton_OnClick" />
+          <Button Content="Flip H" Margin="0,0,8,0" Click="FlipHorizontalButton_OnClick" />
+          <Button Content="Flip V" Click="FlipVerticalButton_OnClick" />
+        </WrapPanel>
+
+        <WrapPanel>
+          <CheckBox x:Name="NormalizeCheckBox"
+                    Content="Normalize"
+                    VerticalAlignment="Center"
+                    Margin="0,0,16,0"
+                    Click="NormalizeCheckBox_OnChanged"
+                    IsChecked="False" />
+
+          <TextBlock Text="Brightness" VerticalAlignment="Center" Margin="0,0,6,0" />
+          <Slider x:Name="BrightnessSlider"
+                  Width="160"
+                  Minimum="-100"
+                  Maximum="100"
+                  Value="0"
+                  TickFrequency="10"
+                  Margin="0,0,8,0"
+                  ValueChanged="BrightnessSlider_OnValueChanged" />
+          <TextBlock x:Name="BrightnessValueText"
+                     Width="36"
+                     VerticalAlignment="Center"
+                     Text="0"
+                     Margin="0,0,16,0" />
+
+          <TextBlock Text="Contrast" VerticalAlignment="Center" Margin="0,0,6,0" />
+          <Slider x:Name="ContrastSlider"
+                  Width="160"
+                  Minimum="-100"
+                  Maximum="100"
+                  Value="0"
+                  TickFrequency="10"
+                  Margin="0,0,8,0"
+                  ValueChanged="ContrastSlider_OnValueChanged" />
+          <TextBlock x:Name="ContrastValueText"
+                     Width="36"
+                     VerticalAlignment="Center"
+                     Text="0"
+                     Margin="0,0,16,0" />
+
+          <CheckBox x:Name="PseudoColorCheckBox"
+                    Content="Pseudo Color"
+                    VerticalAlignment="Center"
+                    Margin="0,0,12,0"
+                    Click="PseudoColorCheckBox_OnChanged"
+                    IsChecked="False" />
+
+          <TextBlock Text="Color Map" VerticalAlignment="Center" Margin="0,0,6,0" />
+          <ComboBox x:Name="PseudoColorComboBox" Width="120" SelectedIndex="0">
+            <ComboBoxItem Content="Jet" />
+            <ComboBoxItem Content="Hsv" />
+            <ComboBoxItem Content="Turbo" />
+            <ComboBoxItem Content="Viridis" />
+            <ComboBoxItem Content="Inferno" />
+            <ComboBoxItem Content="Magma" />
+            <ComboBoxItem Content="Cividis" />
+          </ComboBox>
+        </WrapPanel>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="2"
+            x:Name="ViewerHost"
+            Background="#111827"
+            ClipToBounds="True"
+            SizeChanged="ViewerHost_OnSizeChanged"
+            PointerPressed="ViewerHost_OnPointerPressed"
+            PointerReleased="ViewerHost_OnPointerReleased"
+            PointerMoved="ViewerHost_OnPointerMoved"
+            PointerWheelChanged="ViewerHost_OnPointerWheelChanged">
+      <Grid>
+        <Image x:Name="ViewerImage"
+               Stretch="None"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center" />
+        <Canvas x:Name="ViewerOverlay" IsHitTestVisible="False">
+          <Border x:Name="LineProfileOverlay"
+                  IsVisible="False"
+                  Background="#F97316"
+                  Height="2"
+                  Width="0"
+                  RenderTransformOrigin="0,0.5" />
+          <Border x:Name="RoiOverlay"
+                  IsVisible="False"
+                  Background="#20F97316"
+                  BorderBrush="#F97316"
+                  BorderThickness="2"
+                  Width="0"
+                  Height="0" />
+        </Canvas>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="3" Padding="12,8" Background="#E5E7EB">
+      <TextBlock x:Name="StatusTextBlock" Text="Open a RAW, PNG, TIFF, or color image in a new document window." />
+    </Border>
+  </Grid>
+</Window>

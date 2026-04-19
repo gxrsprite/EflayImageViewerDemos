@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaMemoryImageViewer.MainWindow"
+        Width="900"
+        Height="640"
+        Title="Avalonia Multi Image Viewer">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Menu Grid.Row="0">
+      <MenuItem Header="_File">
+        <MenuItem Header="_Open Grayscale Images..." Click="OpenMenuItem_OnClick" />
+        <MenuItem Header="Open _Color Images..." Click="OpenColorMenuItem_OnClick" />
+        <Separator />
+        <MenuItem Header="_Close Selected Window" Click="CloseSelectedButton_OnClick" />
+      </MenuItem>
+    </Menu>
+
+    <Border Grid.Row="1" Padding="16" Background="#EEF2FF">
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Content="Open Grayscale Images" Click="OpenMenuItem_OnClick" />
+        <Button Content="Open Color Images" Click="OpenColorMenuItem_OnClick" />
+        <Button Content="Activate Selected" Click="ActivateSelectedButton_OnClick" />
+        <Button Content="Close Selected" Click="CloseSelectedButton_OnClick" />
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="2*,3*" Background="#F8FAFC">
+      <Border Margin="16" Padding="16" Background="White" CornerRadius="10">
+        <Grid RowDefinitions="Auto,*">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Workspace" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Text="每次打开的图片都会创建一个独立窗口。这个主窗口只负责文档入口和后续多图功能扩展。" Foreground="#475569" TextWrapping="Wrap" />
+          </StackPanel>
+          <Border Grid.Row="1" Margin="0,16,0,0" Padding="16" Background="#E2E8F0" CornerRadius="8">
+            <TextBlock Text="单图显示、缩放、分析仍在各自文档窗口中完成。后面做配准、对比、同步缩放时，可以直接基于这里的文档列表扩展。" TextWrapping="Wrap" Foreground="#334155" />
+          </Border>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="1" Margin="16" Padding="16" Background="White" CornerRadius="10">
+        <Grid RowDefinitions="Auto,*">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Open Documents" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock x:Name="DocumentCountTextBlock" VerticalAlignment="Center" Foreground="#64748B" />
+          </StackPanel>
+          <ListBox x:Name="DocumentListBox"
+                   Grid.Row="1"
+                   Margin="0,16,0,0"
+                   DoubleTapped="DocumentListBox_OnDoubleTapped">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Border Padding="12" Margin="0,0,0,8" Background="#F8FAFC" CornerRadius="8">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Subtitle}" Foreground="#475569" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="3" Padding="12,8" Background="#E5E7EB">
+      <TextBlock x:Name="StatusTextBlock" Text="Open one or more images. Each image appears in its own document window." />
+    </Border>
+  </Grid>
+</Window>

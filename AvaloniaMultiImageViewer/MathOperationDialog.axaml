@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaMemoryImageViewer.MathOperationDialog"
+        Width="360"
+        Height="250"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Math Operation">
+  <Grid RowDefinitions="Auto,Auto,Auto" Margin="16">
+    <StackPanel Spacing="6">
+      <TextBlock x:Name="DescriptionTextBlock"
+                 FontSize="15"
+                 FontWeight="SemiBold"
+                 Text="Enter parameter" />
+      <TextBlock x:Name="HintTextBlock"
+                 Foreground="#64748B"
+                 TextWrapping="Wrap" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Margin="0,16,0,0" Spacing="6">
+      <TextBlock x:Name="ValueLabelTextBlock" Text="Value" />
+      <TextBox x:Name="ValueTextBox" Watermark="0" />
+      <TextBlock x:Name="ErrorTextBlock" Foreground="#B91C1C" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="2"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Margin="0,20,0,0"
+                Spacing="8">
+      <Button Content="Cancel" Click="CancelButton_OnClick" />
+      <Button Content="Preview" Click="PreviewButton_OnClick" />
+      <Button Content="OK" Click="ApplyButton_OnClick" />
+    </StackPanel>
+  </Grid>
+</Window>

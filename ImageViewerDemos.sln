@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WpfMemoryImageViewer", "WpfMemoryImageViewer\WpfMemoryImageViewer.csproj", "{433F956D-8956-47F1-A9E8-7363B20756DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common", "Common\Common.csproj", "{10151160-6B12-4C6C-A744-AE7DFC6876B3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebImageViewerBackend", "WebImageViewerBackend\WebImageViewerBackend.csproj", "{FD37D93E-BC90-C05B-7D91-CF53596A3F66}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WpfRemoteImageViewer", "WpfRemoteImageViewer\WpfRemoteImageViewer.csproj", "{27956233-1C42-4B9D-AEE2-688F6A7FC895}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AvaloniaMemoryImageViewer", "AvaloniaMemoryImageViewer\AvaloniaMemoryImageViewer.csproj", "{BD8C3A42-55C9-4A2C-B8B4-4F070D7A4D18}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AvaloniaMultiImageViewer", "AvaloniaMultiImageViewer\AvaloniaMultiImageViewer.csproj", "{9C6CCBC2-F991-4185-B46D-93761B887EF2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{433F956D-8956-47F1-A9E8-7363B20756DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{433F956D-8956-47F1-A9E8-7363B20756DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{433F956D-8956-47F1-A9E8-7363B20756DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{433F956D-8956-47F1-A9E8-7363B20756DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{10151160-6B12-4C6C-A744-AE7DFC6876B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{10151160-6B12-4C6C-A744-AE7DFC6876B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10151160-6B12-4C6C-A744-AE7DFC6876B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{10151160-6B12-4C6C-A744-AE7DFC6876B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD37D93E-BC90-C05B-7D91-CF53596A3F66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD37D93E-BC90-C05B-7D91-CF53596A3F66}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD37D93E-BC90-C05B-7D91-CF53596A3F66}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD37D93E-BC90-C05B-7D91-CF53596A3F66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27956233-1C42-4B9D-AEE2-688F6A7FC895}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27956233-1C42-4B9D-AEE2-688F6A7FC895}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27956233-1C42-4B9D-AEE2-688F6A7FC895}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27956233-1C42-4B9D-AEE2-688F6A7FC895}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD8C3A42-55C9-4A2C-B8B4-4F070D7A4D18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD8C3A42-55C9-4A2C-B8B4-4F070D7A4D18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD8C3A42-55C9-4A2C-B8B4-4F070D7A4D18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD8C3A42-55C9-4A2C-B8B4-4F070D7A4D18}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C6CCBC2-F991-4185-B46D-93761B887EF2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C6CCBC2-F991-4185-B46D-93761B887EF2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C6CCBC2-F991-4185-B46D-93761B887EF2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C6CCBC2-F991-4185-B46D-93761B887EF2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A928F77E-FEEC-4D7D-B58B-C9A912F151DE}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:scottPlot="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
+        x:Class="AvaloniaMemoryImageViewer.HistogramWindow"
+        Width="760"
+        Height="420"
+        Title="Histogram">
+  <Grid RowDefinitions="Auto,Auto,*" Margin="12">
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <TextBlock Text="Sample Stage" VerticalAlignment="Center" />
+      <ComboBox x:Name="SampleStageComboBox" Width="200" SelectedIndex="0">
+        <ComboBoxItem Content="Before Normalize" />
+        <ComboBoxItem Content="Before Pseudo Color" />
+      </ComboBox>
+    </StackPanel>
+
+    <TextBlock x:Name="SummaryTextBlock" Grid.Row="1" Margin="0,12,0,0" />
+
+    <scottPlot:AvaPlot x:Name="HistogramPlot" Grid.Row="2" Margin="0,12,0,0" />
+  </Grid>
+</Window>

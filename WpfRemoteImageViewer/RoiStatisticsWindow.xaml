@@ -1,0 +1,27 @@
+<Window x:Class="WpfRemoteImageViewer.RoiStatisticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ROI Statistics"
+        Width="420"
+        Height="360">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="RoiText" Grid.Row="0" Margin="0,0,0,6"/>
+        <TextBlock x:Name="PixelsText" Grid.Row="1" Margin="0,0,0,6"/>
+        <TextBlock x:Name="MinText" Grid.Row="2" Margin="0,0,0,6"/>
+        <TextBlock x:Name="MaxText" Grid.Row="3" Margin="0,0,0,6"/>
+        <TextBlock x:Name="MeanText" Grid.Row="4" Margin="0,0,0,6"/>
+        <TextBlock x:Name="StdDevText" Grid.Row="5" Margin="0,0,0,6"/>
+        <TextBlock x:Name="SumText" Grid.Row="6" Margin="0,0,0,6"/>
+        <TextBlock x:Name="ValueTypeText" Grid.Row="7"/>
+    </Grid>
+</Window>

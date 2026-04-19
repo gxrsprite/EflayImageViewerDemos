@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaMemoryImageViewer.RoiStatisticsWindow"
+        Width="420"
+        Height="340"
+        Title="ROI Statistics">
+  <Grid RowDefinitions="Auto,*" Margin="12">
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <TextBlock Text="Sample Stage" VerticalAlignment="Center" />
+      <ComboBox x:Name="SampleStageComboBox" Width="200" SelectedIndex="0">
+        <ComboBoxItem Content="Before Normalize" />
+        <ComboBoxItem Content="Before Pseudo Color" />
+      </ComboBox>
+    </StackPanel>
+
+    <Grid Grid.Row="1"
+          Margin="0,12,0,0"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+          ColumnDefinitions="Auto,*">
+      <TextBlock Text="ROI" Margin="0,0,12,8" />
+      <TextBlock x:Name="RoiTextBlock" Grid.Column="1" Margin="0,0,0,8" />
+
+      <TextBlock Grid.Row="1" Text="Pixels" Margin="0,0,12,8" />
+      <TextBlock x:Name="PixelsTextBlock" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" />
+
+      <TextBlock Grid.Row="2" Text="Min" Margin="0,0,12,8" />
+      <TextBlock x:Name="MinTextBlock" Grid.Row="2" Grid.Column="1" Margin="0,0,0,8" />
+
+      <TextBlock Grid.Row="3" Text="Max" Margin="0,0,12,8" />
+      <TextBlock x:Name="MaxTextBlock" Grid.Row="3" Grid.Column="1" Margin="0,0,0,8" />
+
+      <TextBlock Grid.Row="4" Text="Mean" Margin="0,0,12,8" />
+      <TextBlock x:Name="MeanTextBlock" Grid.Row="4" Grid.Column="1" Margin="0,0,0,8" />
+
+      <TextBlock Grid.Row="5" Text="StdDev" Margin="0,0,12,8" />
+      <TextBlock x:Name="StdDevTextBlock" Grid.Row="5" Grid.Column="1" Margin="0,0,0,8" />
+
+      <TextBlock Grid.Row="6" Text="Sum" Margin="0,0,12,8" />
+      <TextBlock x:Name="SumTextBlock" Grid.Row="6" Grid.Column="1" Margin="0,0,0,8" />
+
+      <TextBlock Grid.Row="7" Text="Value Type" Margin="0,0,12,0" />
+      <TextBlock x:Name="ValueTypeTextBlock" Grid.Row="7" Grid.Column="1" />
+    </Grid>
+  </Grid>
+</Window>
